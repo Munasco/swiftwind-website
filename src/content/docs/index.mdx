@@ -4,150 +4,107 @@ description: Tailwind for SwiftUI.
 template: splash
 ---
 
-<section id="sw-split-home" class="relative bg-[#050505] text-[#0A0A0A] [font-family:'Helvetica_Neue',Helvetica,Arial,sans-serif] leading-[1.4] antialiased">
-  <div class="mx-auto grid min-h-screen max-w-[1600px] grid-cols-[280px_1fr] gap-[2px] max-[1024px]:grid-cols-1">
-    <aside class="sticky top-0 flex h-screen flex-col overflow-y-auto border-r border-[#0A0A0A] bg-[#BDBCFF] max-[1024px]:relative max-[1024px]:h-auto">
-      <div class="border-b border-[#0A0A0A] p-8">
-        <div class="flex items-center gap-4 text-2xl font-normal tracking-[-0.02em] text-[#0A0A0A]">
-          <div class="h-5 w-5 rounded-[50%_50%_0_0] bg-[#FF5E1E]"></div>
-          SwiftWind
-        </div>
-      </div>
+<section
+  id="sw-split-home"
+  class="relative flex h-screen flex-col overflow-hidden bg-[linear-gradient(135deg,#B5B5F8_0%,#DABFE1_100%)] text-[#18181b] [font-family:'Helvetica_Neue',Helvetica,Arial,sans-serif] leading-[1.4] antialiased"
+>
+  <div class="pointer-events-none absolute -bottom-[35vh] -right-[15vh] z-0 h-[85vh] w-[85vh] rounded-full bg-[#E85D30] shadow-[0_0_100px_rgba(232,93,48,0.2)]"></div>
 
-      <ul class="flex-1 list-none pt-8">
-        <li class="flex min-h-12 items-stretch">
-          <a href="#" class="flex flex-1 items-center justify-between border-l-4 border-[#FF5E1E] bg-[rgba(255,255,255,0.3)] px-8 py-4 text-sm font-medium text-[#0A0A0A] no-underline transition-all duration-200 hover:bg-[rgba(255,255,255,0.2)]">
-            <span>Introduction</span><span>01</span>
-          </a>
-        </li>
-        <li class="flex min-h-12 items-stretch">
-          <a href="#" class="flex flex-1 items-center justify-between border-l-4 border-transparent px-8 py-4 text-sm font-medium text-[#0A0A0A] no-underline transition-all duration-200 hover:bg-[rgba(255,255,255,0.2)]">
-            <span>Installation</span><span>02</span>
-          </a>
-        </li>
-        <li class="flex min-h-12 items-stretch">
-          <a href="#" class="flex flex-1 items-center justify-between border-l-4 border-transparent px-8 py-4 text-sm font-medium text-[#0A0A0A] no-underline transition-all duration-200 hover:bg-[rgba(255,255,255,0.2)]">
-            <span>Core Utilities</span><span>03</span>
-          </a>
-        </li>
-        <li class="flex min-h-12 items-stretch">
-          <a href="#" class="flex flex-1 items-center justify-between border-l-4 border-transparent px-8 py-4 text-sm font-medium text-[#0A0A0A] no-underline transition-all duration-200 hover:bg-[rgba(255,255,255,0.2)]">
-            <span>Typography</span><span>04</span>
-          </a>
-        </li>
-        <li class="flex min-h-12 items-stretch">
-          <a href="#" class="flex flex-1 items-center justify-between border-l-4 border-transparent px-8 py-4 text-sm font-medium text-[#0A0A0A] no-underline transition-all duration-200 hover:bg-[rgba(255,255,255,0.2)]">
-            <span>Layout Engine</span><span>05</span>
-          </a>
-        </li>
-        <li class="flex min-h-12 items-stretch">
-          <a href="#" class="flex flex-1 items-center justify-between border-l-4 border-transparent px-8 py-4 text-sm font-medium text-[#0A0A0A] no-underline transition-all duration-200 hover:bg-[rgba(255,255,255,0.2)]">
-            <span>Modifiers</span><span>06</span>
-          </a>
-        </li>
-      </ul>
-
-      <div class="mt-auto flex justify-center border-t border-[#0A0A0A] bg-[linear-gradient(to_bottom,#BDBCFF,#D4D4F5)] p-6">
-        <span class="h-[120px] rotate-180 whitespace-nowrap text-[10px] uppercase tracking-[2px] opacity-60 [writing-mode:vertical-rl]">SWIFTUI UTILITY SYSTEM ©2024</span>
-      </div>
-    </aside>
-
-    <main class="relative flex flex-col bg-[#BDBCFF]">
-      <div
-        class="pointer-events-none absolute inset-0 z-10 opacity-[0.08]"
-        style={`background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`}
-      >
-      </div>
-
-      <section class="relative z-20 grid min-h-[500px] grid-cols-2 items-center gap-16 overflow-hidden border-b border-[#0A0A0A] p-16 max-[1024px]:grid-cols-1">
-        <div class="absolute inset-0 z-0 bg-[linear-gradient(135deg,#BDBCFF_0%,#E09E9E_100%)] opacity-50"></div>
-        <div class="pointer-events-none absolute -bottom-[10%] -right-[5%] z-[1] h-[250px] w-[500px] rounded-t-[500px] bg-[#FF5E1E] opacity-90 mix-blend-multiply max-[1024px]:h-[150px] max-[1024px]:w-[300px]"></div>
-        <div class="pointer-events-none absolute right-[25%] top-[10%] z-[1] h-[200px] w-[200px] rounded-full border border-[#0A0A0A] opacity-30"></div>
-
-        <div class="relative z-[2] max-w-[600px]">
-          <h1 class="mb-8 text-[82px] leading-[0.9] font-normal tracking-[-0.04em] text-[#0A0A0A]">Rapid UI<br />Development</h1>
-          <p class="mb-12 max-w-[400px] text-[20px] text-[#0A0A0A] opacity-80">
-            A utility-first Swift package for building custom designs directly in your SwiftUI markup.
-          </p>
-          <div class="flex gap-6">
-            <a href="#" class="inline-flex h-14 items-center justify-center border border-[#0A0A0A] bg-[#FF5E1E] px-8 text-base font-medium text-[#0A0A0A] no-underline transition-all duration-200 hover:-translate-y-[2px] hover:shadow-[2px_2px_0_#0A0A0A]">
-              Get Started
-            </a>
-            <a href="#" class="inline-flex h-14 items-center justify-center border border-[#0A0A0A] bg-transparent px-8 text-base font-medium text-[#0A0A0A] no-underline transition-all duration-200 hover:-translate-y-[2px] hover:shadow-[2px_2px_0_#0A0A0A]">
-              Documentation
-            </a>
-          </div>
-        </div>
-
-        <div class="relative z-[2] rounded-[4px] border border-[#0A0A0A] bg-[#111] p-8 font-mono text-[13px] text-white shadow-[20px_20px_0_rgba(0,0,0,0.1)]">
-          <span class="mb-1 block"><span class="text-[#cfa3ff]">struct</span> ContentView: <span class="text-[#cfa3ff]">View</span> &#123;</span>
-          <span class="mb-1 block">&nbsp;&nbsp;<span class="text-[#cfa3ff]">var</span> body: <span class="text-[#cfa3ff]">some View</span> &#123;</span>
-          <span class="mb-1 block">&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#5aa9fa]">Text</span>(<span class="text-[#FF5E1E]">"Hello, World!"</span>)</span>
-          <span class="mb-1 block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#666]">.sw</span>(.text_4xl, .font_bold)</span>
-          <span class="mb-1 block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#666]">.sw</span>(.p_8, .text_white)</span>
-          <span class="mb-1 block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#666]">.sw</span>(.bg_blue_500, .rounded_lg)</span>
-          <span class="mb-1 block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#666]">.sw</span>(.shadow_xl)</span>
-          <span class="mb-1 block">&nbsp;&nbsp;&#125;</span>
-          <span class="block">&#125;</span>
-        </div>
-      </section>
-
-      <div class="z-20 flex items-center justify-between bg-[#CFCFEF] p-16 max-[1024px]:flex-col max-[1024px]:items-start max-[1024px]:gap-4">
-        <div class="text-sm font-bold uppercase tracking-[1px] text-[#0A0A0A]">Package Manager</div>
-        <div class="flex w-full max-w-[600px] items-center justify-between border border-[#0A0A0A] bg-transparent px-8 py-6 font-mono text-[18px] text-[#0A0A0A]">
-          <span>.package(url: "https://github.com/swiftwind/core")</span>
-          <span class="cursor-pointer opacity-50 transition-opacity hover:opacity-100">📋</span>
-        </div>
-      </div>
-
-      <div class="z-20 grid grid-cols-3 border-b border-[#0A0A0A] max-[1024px]:grid-cols-1">
-        <div class="relative flex min-h-[300px] flex-col border-r border-[#0A0A0A] p-8 transition-colors duration-300 hover:bg-[rgba(255,255,255,0.15)] max-[1024px]:border-b max-[1024px]:border-r-0">
-          <div class="absolute inset-y-0 left-0 flex w-8 items-center justify-center border-r border-[#0A0A0A] bg-[rgba(0,0,0,0.02)]">
-            <span class="rotate-180 text-[10px] font-semibold tracking-[1px] opacity-50 [writing-mode:vertical-rl]">UTILITY FIRST</span>
-          </div>
-          <div class="ml-8 flex h-full flex-col">
-            <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#0A0A0A] font-mono font-bold text-[#BDBCFF]">01</div>
-            <h3 class="mb-4 text-2xl font-normal tracking-[-0.02em] text-[#0A0A0A]">Compose Faster</h3>
-            <p class="mb-6 text-[15px] text-[#0A0A0A] opacity-80">Apply styles using a concise, expressive syntax directly in your view modifiers. No more context switching to style sheets.</p>
-            <div class="mt-auto border border-[rgba(0,0,0,0.1)] bg-[rgba(255,255,255,0.4)] p-4 font-mono text-[11px] text-[#0A0A0A]">
-              .sw(.flex, .items_center, .justify_between)
-            </div>
-          </div>
-        </div>
-
-        <div class="relative flex min-h-[300px] flex-col border-r border-[#0A0A0A] p-8 transition-colors duration-300 hover:bg-[rgba(255,255,255,0.15)] max-[1024px]:border-b max-[1024px]:border-r-0">
-          <div class="absolute inset-y-0 left-0 flex w-8 items-center justify-center border-r border-[#0A0A0A] bg-[rgba(0,0,0,0.02)]">
-            <span class="rotate-180 text-[10px] font-semibold tracking-[1px] opacity-50 [writing-mode:vertical-rl]">TYPE SAFE</span>
-          </div>
-          <div class="ml-8 flex h-full flex-col">
-            <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#0A0A0A] font-mono font-bold text-[#BDBCFF]">02</div>
-            <h3 class="mb-4 text-2xl font-normal tracking-[-0.02em] text-[#0A0A0A]">Type Safety</h3>
-            <p class="mb-6 text-[15px] text-[#0A0A0A] opacity-80">Leverage Swift's strong type system. Autocomplete for every utility class and compile-time checks for validity.</p>
-            <div class="mt-auto border border-[rgba(0,0,0,0.1)] bg-[rgba(255,255,255,0.4)] p-4 font-mono text-[11px] text-[#0A0A0A]">
-              // Compiler error on invalid class<br />
-              .sw(.bg_red_500)
-            </div>
-          </div>
-        </div>
-
-        <div class="relative flex min-h-[300px] flex-col p-8 transition-colors duration-300 hover:bg-[rgba(255,255,255,0.15)] max-[1024px]:border-b">
-          <div class="absolute inset-y-0 left-0 flex w-8 items-center justify-center border-r border-[#0A0A0A] bg-[rgba(0,0,0,0.02)]">
-            <span class="rotate-180 text-[10px] font-semibold tracking-[1px] opacity-50 [writing-mode:vertical-rl]">ADAPTIVE</span>
-          </div>
-          <div class="ml-8 flex h-full flex-col">
-            <div class="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#0A0A0A] font-mono font-bold text-[#BDBCFF]">03</div>
-            <h3 class="mb-4 text-2xl font-normal tracking-[-0.02em] text-[#0A0A0A]">Responsive</h3>
-            <p class="mb-6 text-[15px] text-[#0A0A0A] opacity-80">Built-in support for different size classes and device types. Design for any Apple platform with ease.</p>
-            <div class="mt-auto border border-[rgba(0,0,0,0.1)] bg-[rgba(255,255,255,0.4)] p-4 font-mono text-[11px] text-[#0A0A0A]">
-              .sw(.w_full, .md_w_1_2, .lg_w_1_3)
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="border-t border-black bg-[#B3B3E6] px-16 py-16 text-center">
-        <p class="text-xs uppercase tracking-[2px] text-[#0A0A0A] opacity-60">Designed for SwiftUI • MIT License</p>
-      </div>
-    </main>
+  <div
+    class="pointer-events-none absolute inset-0 z-[1] opacity-[0.04]"
+    style={`background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")`}
+  >
   </div>
+
+  <header class="z-[100] flex h-20 items-center justify-between bg-transparent px-12">
+    <div class="flex items-center gap-3 text-[22px] font-medium tracking-[-0.02em]">
+      <div class="h-5 w-5 rounded-[50%_50%_0_0] bg-[#E85D30]"></div>
+      SwiftWind
+    </div>
+    <nav class="flex gap-8 text-sm font-normal opacity-70">
+      <span class="cursor-pointer">Documentation</span>
+      <span class="cursor-pointer">GitHub</span>
+      <span class="opacity-60">v1.2.0</span>
+    </nav>
+  </header>
+
+  <div class="relative z-10 grid flex-1 grid-cols-2 overflow-hidden">
+    <div class="relative flex flex-col justify-center bg-transparent px-12 py-16">
+      <h1 class="mb-8 text-[96px] leading-[0.9] font-normal tracking-[-0.05em] text-[#111]">
+        Rapid UI<br />Development
+      </h1>
+      <p class="mb-12 max-w-[460px] text-[20px] font-light opacity-75">
+        A utility-first Swift package for building custom designs directly in your SwiftUI markup.
+      </p>
+      <div class="flex gap-6">
+        <a
+          href="/getting-started/installation/"
+          class="inline-flex h-14 items-center justify-center border border-[#18181b] bg-[#E85D30] px-8 text-base font-medium text-[#18181b] no-underline transition-all duration-200 ease-[ease] hover:-translate-y-[2px] hover:shadow-[4px_4px_0_rgba(0,0,0,0.1)]"
+        >
+          Get Started
+        </a>
+        <a
+          href="/getting-started/quick-start/"
+          class="inline-flex h-14 items-center justify-center border border-[#18181b] bg-transparent px-8 text-base font-medium text-[#18181b] no-underline transition-all duration-200 ease-[ease] hover:-translate-y-[2px] hover:shadow-[4px_4px_0_rgba(0,0,0,0.1)]"
+        >
+          Documentation
+        </a>
+      </div>
+      <div class="absolute bottom-5 left-12 rounded-[20px] border border-[rgba(0,0,0,0.1)] bg-[rgba(255,255,255,0.2)] px-[14px] py-[6px] font-mono text-[11px] backdrop-blur-[4px]">
+        .package(url: "github.com/swiftwind/core")
+      </div>
+    </div>
+
+    <div class="relative flex flex-col justify-center bg-transparent px-12 py-16">
+      <div class="relative w-full max-w-[500px] rounded-[8px] border-0 bg-[#111] p-12 font-mono text-[14px] text-white shadow-[0_25px_50px_-12px_rgba(0,0,0,0.25)]">
+        <span class="mb-[6px] block"><span class="text-[#d8b4fe]">struct</span> ContentView: <span class="text-[#d8b4fe]">View</span> &#123;</span>
+        <span class="mb-[6px] block">&nbsp;&nbsp;<span class="text-[#d8b4fe]">var</span> body: <span class="text-[#d8b4fe]">some View</span> &#123;</span>
+        <span class="mb-[6px] block">&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"Hello, World!"</span>)</span>
+        <span class="mb-[6px] block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#9ca3af]">.sw</span>(.text_4xl, .font_bold)</span>
+        <span class="mb-[6px] block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#9ca3af]">.sw</span>(.p_8, .text_white)</span>
+        <span class="mb-[6px] block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#9ca3af]">.sw</span>(.bg_blue_500, .rounded_lg)</span>
+        <span class="mb-[6px] block">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-[#9ca3af]">.sw</span>(.shadow_xl)</span>
+        <span class="mb-[6px] block">&nbsp;&nbsp;&#125;</span>
+        <span class="mb-[6px] block">&#125;</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="relative z-20 flex h-40 items-center overflow-x-auto border-t border-[rgba(255,255,255,0.2)] bg-[rgba(255,255,255,0.1)] px-8 backdrop-blur-[10px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+    <div class="flex min-w-[320px] gap-6 rounded-[12px] border-r border-[rgba(0,0,0,0.05)] bg-transparent p-6 transition-[background] duration-200 hover:bg-[rgba(255,255,255,0.1)]">
+      <div class="mt-[2px] flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#18181b] text-[12px] font-semibold text-white">1</div>
+      <div>
+        <h3 class="mb-[6px] text-[16px] font-semibold tracking-[-0.01em] text-[#18181b]">Compose Faster</h3>
+        <p class="mb-3 text-[14px] leading-[1.4] text-[#18181b] opacity-70">No more context switching to style sheets. Apply styles directly in markup.</p>
+        <div class="inline-block rounded-[4px] border-0 bg-[rgba(0,0,0,0.05)] px-[10px] py-[6px] font-mono text-[11px] text-[#18181b]">.sw(.flex, .items_center)</div>
+      </div>
+    </div>
+
+    <div class="flex min-w-[320px] gap-6 rounded-[12px] border-r border-[rgba(0,0,0,0.05)] bg-transparent p-6 transition-[background] duration-200 hover:bg-[rgba(255,255,255,0.1)]">
+      <div class="mt-[2px] flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#18181b] text-[12px] font-semibold text-white">2</div>
+      <div>
+        <h3 class="mb-[6px] text-[16px] font-semibold tracking-[-0.01em] text-[#18181b]">Type Safety</h3>
+        <p class="mb-3 text-[14px] leading-[1.4] text-[#18181b] opacity-70">Leverage Swift's strong type system with full autocomplete support.</p>
+        <div class="inline-block rounded-[4px] border-0 bg-[rgba(0,0,0,0.05)] px-[10px] py-[6px] font-mono text-[11px] text-[#18181b]">.sw(.bg_red_500)</div>
+      </div>
+    </div>
+
+    <div class="flex min-w-[320px] gap-6 rounded-[12px] border-r border-[rgba(0,0,0,0.05)] bg-transparent p-6 transition-[background] duration-200 hover:bg-[rgba(255,255,255,0.1)]">
+      <div class="mt-[2px] flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#18181b] text-[12px] font-semibold text-white">3</div>
+      <div>
+        <h3 class="mb-[6px] text-[16px] font-semibold tracking-[-0.01em] text-[#18181b]">Responsive</h3>
+        <p class="mb-3 text-[14px] leading-[1.4] text-[#18181b] opacity-70">Built-in support for different size classes and platform device types.</p>
+        <div class="inline-block rounded-[4px] border-0 bg-[rgba(0,0,0,0.05)] px-[10px] py-[6px] font-mono text-[11px] text-[#18181b]">.sw(.md_w_1_2, .lg_w_1_3)</div>
+      </div>
+    </div>
+
+    <div class="flex min-w-[320px] gap-6 rounded-[12px] bg-transparent p-6 transition-[background] duration-200 hover:bg-[rgba(255,255,255,0.1)]">
+      <div class="mt-[2px] flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#18181b] text-[12px] font-semibold text-white">4</div>
+      <div>
+        <h3 class="mb-[6px] text-[16px] font-semibold tracking-[-0.01em] text-[#18181b]">Performance</h3>
+        <p class="mb-3 text-[14px] leading-[1.4] text-[#18181b] opacity-70">Zero-cost abstractions that compile down to native SwiftUI modifiers.</p>
+        <div class="inline-block rounded-[4px] border-0 bg-[rgba(0,0,0,0.05)] px-[10px] py-[6px] font-mono text-[11px] text-[#18181b]">.sw(.opacity_50)</div>
+      </div>
+    </div>
+  </section>
 </section>
