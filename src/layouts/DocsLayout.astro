@@ -1,0 +1,216 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+  currentSlug: string;
+}
+
+const { title, description, currentSlug } = Astro.props;
+
+const sections = [
+  {
+    label: "Getting Started",
+    items: [
+      { title: "Introduction", slug: "getting-started/introduction" },
+      { title: "Installation", slug: "getting-started/installation" },
+      { title: "Quick Start", slug: "getting-started/quick-start" },
+    ],
+  },
+  {
+    label: "Core Concepts",
+    items: [
+      { title: "String Syntax", slug: "concepts/string-syntax" },
+      { title: "Class Ordering", slug: "concepts/class-ordering" },
+      { title: "Arbitrary Values", slug: "concepts/arbitrary-values" },
+      { title: "Macro Validation", slug: "concepts/macro-validation" },
+    ],
+  },
+  {
+    label: "Utilities",
+    items: [
+      { title: "Spacing", slug: "utilities/spacing" },
+      { title: "Sizing", slug: "utilities/sizing" },
+      { title: "Typography", slug: "utilities/typography" },
+      { title: "Colors", slug: "utilities/colors" },
+      { title: "Borders & Radius", slug: "utilities/borders" },
+      { title: "Shadows & Effects", slug: "utilities/shadows-effects" },
+      { title: "Layout & Flexbox", slug: "utilities/layout" },
+      { title: "Transforms", slug: "utilities/transforms" },
+      { title: "Shapes & SVG", slug: "utilities/shapes" },
+    ],
+  },
+  {
+    label: "Reference",
+    items: [
+      { title: "Spacing Scale", slug: "reference/spacing-scale" },
+      { title: "Color Palettes", slug: "reference/color-palettes" },
+      { title: "NativeWind Parity", slug: "reference/nativewind-parity" },
+    ],
+  },
+];
+---
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title} — SwiftWind</title>
+  <meta name="description" content={description} />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+</head>
+<body class="m-0 h-screen overflow-hidden bg-[#080808] text-[#e8e8e8] [font-family:'Helvetica_Neue',Helvetica,Arial,sans-serif] antialiased">
+  <div class="flex h-screen flex-col">
+    <!-- Header -->
+    <header class="flex h-14 shrink-0 items-center justify-between border-b border-[#222] bg-[#080808] px-6">
+      <a href="/" class="flex items-center gap-3 text-[18px] font-medium tracking-[-0.02em] text-[#e8e8e8] no-underline">
+        <div class="h-4 w-4 rounded-[50%_50%_0_0] bg-[#E85D30]"></div>
+        SwiftWind
+      </a>
+      <nav class="flex gap-6 text-[13px] opacity-60">
+        <a href="/" class="text-[#e8e8e8] no-underline hover:opacity-100">Home</a>
+        <a href="/docs/" class="text-[#e8e8e8] no-underline hover:opacity-100">Documentation</a>
+        <a href="/docs/getting-started/introduction/" class="text-[#e8e8e8] no-underline hover:opacity-100">Get Started</a>
+        <a href="https://github.com/thea11ylabs/tailwind-for-swiftui" class="text-[#e8e8e8] no-underline hover:opacity-100">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="flex min-h-0 flex-1">
+      <!-- Sidebar -->
+      <aside class="w-[260px] shrink-0 overflow-y-auto border-r border-[#222] bg-[#080808] px-5 py-6">
+        {sections.map((section) => (
+          <div class="mb-6">
+            <h4 class="mb-2 text-[11px] font-bold uppercase tracking-[0.06em] text-[#6a6a6a]">
+              {section.label}
+            </h4>
+            <ul class="m-0 list-none p-0">
+              {section.items.map((item) => (
+                <li>
+                  <a
+                    href={`/docs/${item.slug}/`}
+                    class:list={[
+                      "block rounded-md px-3 py-[6px] text-[14px] font-medium no-underline transition-all duration-150",
+                      currentSlug === item.slug
+                        ? "bg-[rgba(255,102,36,0.12)] text-[#ff6624]"
+                        : "text-[#b0b0b0] hover:bg-[rgba(255,255,255,0.05)] hover:text-[#e8e8e8]",
+                    ]}
+                  >
+                    {item.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </aside>
+
+      <!-- Main Content -->
+      <main class="min-h-0 flex-1 overflow-y-auto bg-[#9fa0a0]">
+        <div class="mx-auto max-w-[860px] px-10 py-10">
+          <h1 class="mb-2 text-[clamp(2rem,4vw,3.2rem)] font-normal leading-[0.95] tracking-[-0.04em] text-[#080808]">
+            {title}
+          </h1>
+          <p class="mb-8 text-[15px] text-[#333]">{description}</p>
+          <article class="docs-content text-[#1a1a1a]">
+            <slot />
+          </article>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
+
+<style is:global>
+  .docs-content h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #080808;
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  .docs-content h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #131313;
+    margin-top: 1.75rem;
+    margin-bottom: 0.5rem;
+  }
+  .docs-content p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+  }
+  .docs-content a {
+    color: #080808;
+    text-decoration-color: rgba(255,102,36,0.6);
+    text-underline-offset: 2px;
+  }
+  .docs-content a:hover {
+    color: #ff6624;
+  }
+  .docs-content pre {
+    background: #111;
+    color: #e8e8e8;
+    border: 1px solid rgba(255,102,36,0.2);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    overflow-x: auto;
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 1.25rem;
+  }
+  .docs-content code {
+    font-family: 'Menlo', 'Monaco', 'Courier New', monospace;
+    font-size: 0.875em;
+  }
+  .docs-content :not(pre) > code {
+    background: rgba(255,102,36,0.1);
+    border: 1px solid rgba(255,102,36,0.25);
+    border-radius: 3px;
+    padding: 0.1em 0.35em;
+    color: #080808;
+  }
+  .docs-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1.25rem;
+    font-size: 14px;
+  }
+  .docs-content th {
+    text-align: left;
+    font-weight: 600;
+    color: #080808;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 2px solid rgba(0,0,0,0.15);
+  }
+  .docs-content td {
+    padding: 0.4rem 0.75rem;
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+    color: #1a1a1a;
+  }
+  .docs-content td code {
+    font-size: 12px;
+    background: rgba(0,0,0,0.06);
+    padding: 0.1em 0.3em;
+    border-radius: 3px;
+    border: none;
+  }
+  .docs-content hr {
+    border: none;
+    border-top: 1px solid rgba(0,0,0,0.1);
+    margin: 2rem 0;
+  }
+  .docs-content ul, .docs-content ol {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+  }
+  .docs-content li {
+    margin-bottom: 0.35rem;
+    line-height: 1.6;
+  }
+</style>
