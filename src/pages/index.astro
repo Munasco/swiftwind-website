@@ -1,14 +1,65 @@
 ---
 import '../styles/global.css';
 const year = new Date().getFullYear();
+
+const siteUrl = 'https://swiftwind.vercel.app';
+const title = 'SwiftWind — Tailwind for SwiftUI';
+const description = 'A utility-first Swift package for building custom designs directly in your SwiftUI markup. Rapid UI development with type-safe utilities.';
+const ogImage = `${siteUrl}/image.png`;
 ---
 
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SwiftWind — Tailwind for SwiftUI</title>
+
+  <!-- Primary Meta Tags -->
+  <title>{title}</title>
+  <meta name="title" content={title} />
+  <meta name="description" content={description} />
+  <meta name="keywords" content="SwiftUI, Tailwind, Swift, iOS, macOS, utility-first, UI framework, rapid development" />
+  <link rel="canonical" href={siteUrl} />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content={siteUrl} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:site_name" content="SwiftWind" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content={siteUrl} />
+  <meta name="twitter:title" content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+
+  <!-- Favicon -->
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "SwiftWind",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "iOS, macOS, watchOS, tvOS",
+      "description": "A utility-first Swift package for building custom designs directly in your SwiftUI markup",
+      "url": "https://swiftwind.vercel.app",
+      "downloadUrl": "https://github.com/munasco/swiftwind",
+      "softwareVersion": "0.0.1",
+      "programmingLanguage": "Swift",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  </script>
 </head>
 <body class="m-0 p-0">
   <section
@@ -59,79 +110,102 @@ const year = new Date().getFullYear();
 
       <div class="relative flex flex-col justify-center bg-transparent px-12 py-6">
         <div data-compare class="relative h-[clamp(420px,66vh,620px)] w-full max-w-[760px] overflow-hidden rounded-[14px] border border-[rgba(0,0,0,0.2)] bg-[rgba(255,255,255,0.14)] shadow-[0_28px_70px_-16px_rgba(0,0,0,0.35)] backdrop-blur-[8px]" style="--split:97%;">
-          <div class="compare-panel compare-panel-old absolute inset-0 bg-indigo-950/95 p-6 text-white">
+          <div class="compare-panel compare-panel-old absolute inset-0 flex min-h-0 flex-col bg-indigo-950/95 p-6 text-white">
             <div class="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
               <span class="text-indigo-300">Old · SwiftUI Way</span>
-              <span class="rounded-full border border-indigo-300/40 bg-indigo-400/20 px-3 py-[3px] text-[10px] text-indigo-200">352 tokens</span>
+              <span class="rounded-full border border-indigo-300/40 bg-indigo-400/20 px-3 py-[3px] text-[10px] text-indigo-200">591 tokens</span>
             </div>
-            <pre class="h-full overflow-hidden rounded-[10px] border border-indigo-300/30 bg-indigo-400/10 p-5 text-[13px] leading-[1.65]"><code><span class="text-[#c4b5fd]">struct</span> ContentView: <span class="text-[#c4b5fd]">View</span> {"{"}
+            <pre class="h-full min-h-0 flex-1 overflow-auto whitespace-pre rounded-[10px] border border-indigo-300/30 bg-indigo-400/10 p-5 text-[13px] leading-[1.65] select-text"><code><span class="text-[#c4b5fd]">struct</span> ContentView: <span class="text-[#c4b5fd]">View</span> {"{"}
+    @State <span class="text-[#c4b5fd]">private var</span> fridayDeployMode = <span class="text-[#c4b5fd]">true</span>
+
     <span class="text-[#c4b5fd]">var</span> body: <span class="text-[#c4b5fd]">some View</span> {"{"}
         <span class="text-[#60a5fa]">VStack</span>(alignment: .leading, spacing: 12) {"{"}
-            <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"Welcome back"</span>)
-                .font(.system(size: 28, weight: .bold))
-                .foregroundColor(Color(.sRGB, red: 1.0, green: 1.0, blue: 1.0, opacity: 1.0))
-            <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"Build UI faster"</span>)
-                .font(.system(size: 15, weight: .medium))
-                .foregroundColor(Color(.sRGB, red: 0.83, green: 0.83, blue: 0.86, opacity: 1.0))
-            <span class="text-[#60a5fa]">Button</span>(action: signIn) {"{"}
-                <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"Continue"</span>)
-                    .font(.system(size: 14, weight: .semibold))
-                    .foregroundColor(Color(.sRGB, red: 0.09, green: 0.09, blue: 0.10, opacity: 1.0))
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 10)
-                    .background(Color(.sRGB, red: 0.96, green: 0.96, blue: 0.97, opacity: 1.0))
+            <span class="text-[#60a5fa]">Toggle</span>(<span class="text-[#E85D30]">"Friday deploy mode"</span>, isOn: $fridayDeployMode)
+                .toggleStyle(.switch)
+
+            <span class="text-[#c4b5fd]">if</span> fridayDeployMode {"{"}
+                <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"⚠ Friday deploy mode: ON"</span>)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundColor(Color(.sRGB, red: 0.99, green: 0.86, blue: 0.75, opacity: 1))
+                    .padding(.horizontal, 10)
+                    .padding(.vertical, 6)
+                    .background(Color(.sRGB, red: 0.98, green: 0.39, blue: 0.14, opacity: 0.16))
                     .clipShape(Capsule())
             {"}"}
+
+            <span class="text-[#60a5fa]">Button</span>(action: deployBuild) {"{"}
+                <span class="text-[#60a5fa]">Text</span>(fridayDeployMode ? <span class="text-[#E85D30]">"Proceed anyway 😬"</span> : <span class="text-[#E85D30]">"Deploy"</span>)
+                    .font(.system(size: 14, weight: .semibold))
+                    .foregroundColor(.white)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 10)
+                    .background(Color(.sRGB, red: 0.11, green: 0.11, blue: 0.12, opacity: 1))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
+            {"}"}
+            .rotationEffect(.degrees(fridayDeployMode ? -1.5 : 0))
+            .animation(
+                .easeInOut(duration: 0.22).repeatCount(fridayDeployMode ? 4 : 0, autoreverses: <span class="text-[#c4b5fd]">true</span>),
+                value: fridayDeployMode
+            )
+
+            <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"Alex's fault: 97%"</span>)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundColor(Color(.sRGB, red: 0.99, green: 0.86, blue: 0.75, opacity: 1))
+                .padding(.horizontal, 10)
+                .padding(.vertical, 6)
+                .background(Color(.sRGB, red: 0.98, green: 0.39, blue: 0.14, opacity: 0.16))
+                .clipShape(Capsule())
+                .opacity(fridayDeployMode ? 1 : 0.35)
         {"}"}
         .padding(20)
-        .background(Color(.sRGB, red: 0.11, green: 0.11, blue: 0.12, opacity: 0.86))
+        .background(Color(.sRGB, red: 0.10, green: 0.10, blue: 0.12, opacity: 0.94))
         .clipShape(RoundedRectangle(cornerRadius: 16))
-        .shadow(color: .black.opacity(0.3), radius: 24, y: 14)
+        .shadow(color: .black.opacity(0.28), radius: 20, y: 12)
     {"}"}
 {"}"}</code></pre>
           </div>
 
           <div class="absolute inset-0 overflow-hidden [clip-path:inset(0_calc(100%-var(--split))_0_0)]">
-            <div class="h-full bg-[#111] p-6 text-white">
+            <div class="flex h-full min-h-0 flex-col bg-[#111] p-6 text-white">
               <div class="mb-3 flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.08em]">
                 <span class="text-orange-300">New · Swiftwind Way</span>
-                <span class="rounded-full border border-orange-300/50 bg-black/55 px-3 py-[3px] text-[10px] text-orange-300">149 tokens</span>
+                <span class="rounded-full border border-orange-300/50 bg-black/55 px-3 py-[3px] text-[10px] text-orange-300">361 tokens</span>
               </div>
-              <pre class="h-full overflow-hidden rounded-[10px] border border-orange-300/50 bg-black/60 p-5 text-[13px] leading-[1.65]"><code><span class="text-[#c4b5fd]">struct</span> ContentView: <span class="text-[#c4b5fd]">View</span> {"{"}
+              <pre class="h-full min-h-0 flex-1 overflow-auto whitespace-pre rounded-[10px] border border-orange-300/50 bg-black/60 p-5 text-[13px] leading-[1.65] select-text"><code><span class="text-[#c4b5fd]">struct</span> ContentView: <span class="text-[#c4b5fd]">View</span> {"{"}
+    @State <span class="text-[#c4b5fd]">private var</span> fridayDeployMode = <span class="text-[#c4b5fd]">true</span>
+
     <span class="text-[#c4b5fd]">var</span> body: <span class="text-[#c4b5fd]">some View</span> {"{"}
         <span class="text-[#60a5fa]">VStack</span> {"{"}
-            <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"Welcome back"</span>)
-                .<span class="text-[#60a5fa]">sw</span>(.text_2xl, .font_bold, .text_white)
-            <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"Build UI faster"</span>)
-                .<span class="text-[#60a5fa]">sw</span>(.text_sm, .text_zinc_300)
-            <span class="text-[#60a5fa]">Button</span>(<span class="text-[#E85D30]">"Continue"</span>, action: signIn)
-                .<span class="text-[#60a5fa]">sw</span>(.px_4, .py_2, .rounded_full, .bg_zinc_100, .text_zinc_900, .font_semibold)
+            <span class="text-[#60a5fa]">Toggle</span>(<span class="text-[#E85D30]">"Friday deploy mode"</span>, isOn: $fridayDeployMode)
+                .<span class="text-[#60a5fa]">sw</span>(.peer, .mb_2_5)
+
+            <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"⚠ Friday deploy mode: ON"</span>)
+                .<span class="text-[#60a5fa]">sw</span>(.text_xs, .font_semibold, .px_2_5, .py_1_5, .rounded_full)
+                .peer(.checked).<span class="text-[#60a5fa]">sw</span>(.bg_orange_500_20, .text_orange_100, .inline_flex)
+                .peer(.unchecked).<span class="text-[#60a5fa]">sw</span>(.hidden)
+
+            <span class="text-[#60a5fa]">Button</span>(fridayDeployMode ? <span class="text-[#E85D30]">"Proceed anyway 😬"</span> : <span class="text-[#E85D30]">"Deploy"</span>, action: deployBuild)
+                .<span class="text-[#60a5fa]">sw</span>(.text_sm, .font_semibold, .text_white, .px_4, .py_2_5, .bg_zinc_900, .rounded_lg)
+                .peer(.checked).<span class="text-[#60a5fa]">sw</span>(.animate_shake, .ring_2, .ring_orange_400_60)
+
+            <span class="text-[#60a5fa]">Text</span>(<span class="text-[#E85D30]">"Alex's fault: 97%"</span>)
+                .<span class="text-[#60a5fa]">sw</span>(.text_2xl, .font_bold, .tracking_wide)
+                .peer(.checked).<span class="text-[#60a5fa]">sw</span>(.text_orange_200, .opacity_100)
+                .peer(.unchecked).<span class="text-[#60a5fa]">sw</span>(.text_zinc_300, .opacity_40)
         {"}"}
         .<span class="text-[#60a5fa]">sw</span>(.items_start, .gap_3, .px_5, .py_5, .bg_zinc_800, .rounded_xl, .shadow_2xl)
     {"}"}
-{"}"}
-<span class="text-[#9ca3af]">// Package.swift</span>
-<span class="text-[#9ca3af]">// dependencies: [.package(url: "https://github.com/munasco/swiftwind", from: "0.0.1")]</span>
-<span class="text-[#9ca3af]">// target dependencies: ["TailwindSwiftUI"]</span></code></pre>
+{"}"}</code></pre>
             </div>
           </div>
 
           <div class="pointer-events-none absolute inset-y-0 z-30 w-px bg-[rgba(255,255,255,0.6)]" style="left: var(--split); transform: translateX(-0.5px);"></div>
-          <div class="pointer-events-none absolute top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(255,255,255,0.7)] bg-[#E85D30] text-[11px] font-semibold text-[#111] shadow-[0_8px_20px_rgba(0,0,0,0.28)]" style="left: var(--split); transform: translate(-50%, -50%);">
+          <button type="button" class="compare-handle absolute top-1/2 z-30 flex h-9 w-9 -translate-y-1/2 cursor-ew-resize touch-none select-none items-center justify-center rounded-full border border-[rgba(255,255,255,0.7)] bg-[#E85D30] text-[11px] font-semibold text-[#111] shadow-[0_8px_20px_rgba(0,0,0,0.28)]" style="left: var(--split); transform: translate(-50%, -50%);" aria-label="Drag to compare code examples">
             ↔
-          </div>
+          </button>
           <div class="pointer-events-none absolute left-1/2 top-2 z-30 -translate-x-1/2 rounded-full border border-[rgba(255,255,255,0.2)] bg-[rgba(17,17,17,0.66)] px-3 py-[3px] font-mono text-[10px] uppercase tracking-[0.07em] text-[#d4d4d8]">
             Drag to Compare
           </div>
-
-          <input
-            class="compare-range absolute inset-0 z-40 h-full w-full cursor-ew-resize opacity-0"
-            type="range"
-            min="0"
-            max="100"
-            value="97"
-            aria-label="Compare Swiftwind and SwiftUI code"
-          />
         </div>
       </div>
     </div>
@@ -167,8 +241,8 @@ const year = new Date().getFullYear();
       <div class="flex gap-6 rounded-[12px] bg-transparent p-6 transition-[background] duration-200 hover:bg-[rgba(255,255,255,0.1)]">
         <div class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#18181b] text-[12px] font-semibold text-white">4</div>
         <div>
-          <h3 class="mb-[6px] text-[16px] font-semibold tracking-[-0.01em] text-[#18181b]">Performance</h3>
-          <p class="mb-3 text-[14px] leading-[1.4] text-[#18181b] opacity-70">Zero-cost abstractions that compile down to native SwiftUI modifiers.</p>
+          <h3 class="mb-[6px] text-[16px] font-semibold tracking-[-0.01em] text-[#18181b]">Performance + Token Efficiency</h3>
+          <p class="mb-3 text-[14px] leading-[1.4] text-[#18181b] opacity-70">Zero-cost abstractions that compile to native SwiftUI modifiers while keeping style intent concise.</p>
           <div class="inline-block rounded-[4px] bg-[rgba(0,0,0,0.05)] px-[10px] py-[6px] font-mono text-[11px] text-[#18181b]">.sw(.opacity_50)</div>
         </div>
       </div>
@@ -185,13 +259,58 @@ const year = new Date().getFullYear();
   </section>
   <script>
     document.querySelectorAll("[data-compare]").forEach((root) => {
-      const range = root.querySelector(".compare-range");
-      if (!(range instanceof HTMLInputElement)) return;
-      const setSplit = (value) => root.style.setProperty("--split", `${value}%`);
-      setSplit(range.value);
-      range.addEventListener("input", (event) => {
-        const target = event.currentTarget;
-        if (target instanceof HTMLInputElement) setSplit(target.value);
+      const handle = root.querySelector(".compare-handle");
+      if (!(handle instanceof HTMLElement)) return;
+
+      const clamp = (value) => Math.min(100, Math.max(0, value));
+      const setSplit = (value) => root.style.setProperty("--split", `${clamp(value)}%`);
+      const splitFromClientX = (clientX) => {
+        const rect = root.getBoundingClientRect();
+        return ((clientX - rect.left) / rect.width) * 100;
+      };
+
+      let dragging = false;
+
+      handle.addEventListener("pointerdown", (event) => {
+        dragging = true;
+        handle.setPointerCapture(event.pointerId);
+        setSplit(splitFromClientX(event.clientX));
+      });
+
+      handle.addEventListener("pointermove", (event) => {
+        if (!dragging) return;
+        setSplit(splitFromClientX(event.clientX));
+      });
+
+      const stopDragging = (event) => {
+        dragging = false;
+        if (event.pointerId !== undefined && handle.hasPointerCapture(event.pointerId)) {
+          handle.releasePointerCapture(event.pointerId);
+        }
+      };
+
+      handle.addEventListener("pointerup", stopDragging);
+      handle.addEventListener("pointercancel", stopDragging);
+
+      handle.addEventListener("keydown", (event) => {
+        const styleValue = getComputedStyle(root).getPropertyValue("--split").trim().replace("%", "");
+        const current = Number.parseFloat(styleValue || "50");
+        if (event.key === "ArrowLeft") {
+          event.preventDefault();
+          setSplit(current - 2);
+        }
+        if (event.key === "ArrowRight") {
+          event.preventDefault();
+          setSplit(current + 2);
+        }
+        if (event.key === "Home") {
+          event.preventDefault();
+          setSplit(0);
+        }
+        if (event.key === "End") {
+          event.preventDefault();
+          setSplit(100);
+        }
       });
     });
   </script>
